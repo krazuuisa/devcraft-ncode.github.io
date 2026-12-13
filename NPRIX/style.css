@@ -1,0 +1,416 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: #000;
+    color: #00eaff;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+#matrix-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.grid-line {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 234, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 234, 255, 0.012) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.scan-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ff002b, transparent);
+    animation: scan 8s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: -1px; }
+    100% { top: 100%; }
+}
+
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.01'/%3E%3C/svg%3E");
+    z-index: 3;
+    pointer-events: none;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.96) 100%);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.edge {
+    position: fixed;
+    background: #00eaff;
+    z-index: 5;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.edge.top { top: 0; left: 0; width: 100%; height: 1px; }
+.edge.bottom { bottom: 0; left: 0; width: 100%; height: 1px; }
+.edge.left { top: 0; left: 0; width: 1px; height: 100%; }
+.edge.right { top: 0; right: 0; width: 1px; height: 100%; }
+
+.login-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    background: linear-gradient(180deg, rgba(0, 234, 255, 0.04) 0%, rgba(0, 0, 0, 0.9) 100%);
+    box-shadow: 0 0 60px rgba(0, 234, 255, 0.12);
+}
+
+.login-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.3);
+    background: rgba(0, 234, 255, 0.06);
+    font-size: 0.7em;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.head-status {
+    color: #ff002b;
+}
+
+.login-body {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.login-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+}
+
+.glow {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.6em;
+    letter-spacing: 16px;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 234, 255, 0.7);
+}
+
+.sub {
+    font-size: 0.65em;
+    letter-spacing: 10px;
+    opacity: 0.5;
+    text-transform: uppercase;
+}
+
+.field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-label {
+    font-size: 0.65em;
+    letter-spacing: 6px;
+    color: #ff002b;
+    text-transform: uppercase;
+}
+
+.field input {
+    background: transparent;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    color: #00eaff;
+    padding: 10px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85em;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #00eaff;
+}
+
+.login-btn {
+    background: transparent;
+    border: 1px solid #ff002b;
+    color: #ff002b;
+    padding: 10px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.7em;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.login-err {
+    font-size: 0.7em;
+    color: #ff002b;
+    text-align: center;
+    min-height: 14px;
+    letter-spacing: 3px;
+}
+
+.login-foot {
+    padding: 8px 14px;
+    border-top: 1px solid rgba(0, 234, 255, 0.3);
+    text-align: center;
+    font-size: 0.65em;
+    letter-spacing: 4px;
+    opacity: 0.4;
+    text-transform: uppercase;
+}
+
+.app {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.app-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    background: rgba(0, 234, 255, 0.06);
+    font-size: 0.7em;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.slash {
+    opacity: 0.3;
+}
+
+.head-time {
+    color: #ff002b;
+}
+
+.panel {
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    background: linear-gradient(180deg, rgba(0, 234, 255, 0.02) 0%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(0, 234, 255, 0.25);
+    background: rgba(0, 234, 255, 0.05);
+    font-size: 0.7em;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+.num {
+    color: #ff002b;
+}
+
+.toggle {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    color: #00eaff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9em;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.panel-body {
+    padding: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 78px;
+    background: transparent;
+    border: none;
+    color: #00eaff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85em;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+}
+
+textarea::placeholder {
+    color: rgba(0, 234, 255, 0.25);
+}
+
+#output {
+    color: #39ff14;
+    min-height: 88px;
+    word-break: break-all;
+}
+
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ff002b;
+    padding: 8px 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9em;
+    outline: none;
+    letter-spacing: 6px;
+}
+
+input[type="password"]::placeholder,
+input[type="text"]::placeholder {
+    color: rgba(255, 0, 43, 0.35);
+    letter-spacing: 4px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.act {
+    flex: 1;
+    background: transparent;
+    border: 1px solid rgba(0, 234, 255, 0.4);
+    color: #00eaff;
+    padding: 10px;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.75em;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.act-red {
+    border-color: rgba(255, 0, 43, 0.5);
+    color: #ff002b;
+}
+
+.panel-out .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.state {
+    margin-left: auto;
+    color: #00eaff;
+    opacity: 0.6;
+}
+
+.out-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 234, 255, 0.2);
+    font-size: 0.65em;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.out-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.out-btns button {
+    background: transparent;
+    border: 1px solid rgba(0, 234, 255, 0.3);
+    color: #00eaff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9em;
+    padding: 4px 12px;
+    cursor: pointer;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    body {
+        overflow-y: auto;
+        padding: 12px;
+    }
+    .edge { display: none; }
+    .glow { font-size: 1.3em; letter-spacing: 10px; }
+    .actions { flex-direction: column; }
+    .app-head { flex-direction: column; gap: 6px; }
+    .out-bar { flex-direction: column; align-items: flex-start; }
+}

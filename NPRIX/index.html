@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCODE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="matrix-rain"></canvas>
+    <div class="grid-line"></div>
+    <div class="scan-bar"></div>
+    <div class="noise"></div>
+    <div class="vignette"></div>
+
+    <div class="edge top"></div>
+    <div class="edge bottom"></div>
+    <div class="edge left"></div>
+    <div class="edge right"></div>
+
+    <div id="login-overlay" class="login-wrap">
+        <div class="login-box">
+            <div class="login-head">
+                <span>NCODE-QUANTUM</span>
+                <span class="head-status">SECURE BOOT</span>
+            </div>
+            <div class="login-body">
+                <div class="login-title">
+                    <span class="glow">ACCESS CONTROL</span>
+                    <span class="sub">ENCRYPT</span>
+                </div>
+                <div class="field-wrap">
+                    <div class="field">
+                        <span class="field-label">ID</span>
+                        <input type="text" id="login-id" spellcheck="false" autocomplete="off" placeholder="ENTER ID">
+                    </div>
+                    <div class="field">
+                        <span class="field-label">KEY</span>
+                        <input type="password" id="login-pass" spellcheck="false" autocomplete="off" placeholder="ENTER KEY">
+                    </div>
+                    <button class="login-btn" onclick="handleLogin()">
+                        <span>AUTHENTICATE</span>
+                    </button>
+                    <div id="login-error" class="login-err"></div>
+                </div>
+            </div>
+            <div class="login-foot">
+                <span>UNAUTHORIZED ACCESS IS STRICTLY FORBIDDEN</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-app" class="app" style="display: none;">
+        <header class="app-head">
+            <div class="head-info">
+                <span>NCODE-QUANTUM</span>
+                <span class="slash">/</span>
+                <span>GRC-1</span>
+                <span class="slash">/</span>
+                <span>AES-GCM-256</span>
+            </div>
+            <div class="head-time">[SECURE]</div>
+        </header>
+
+        <section class="panel">
+            <div class="panel-head">
+                <span class="num">01</span>
+                <span>INPUT</span>
+            </div>
+            <div class="panel-body">
+                <textarea id="message" spellcheck="false" autocomplete="off" placeholder="MASUKKAN PESAN ATAU CIPHERTEXT"></textarea>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head">
+                <span class="num">02</span>
+                <span>KEY</span>
+                <button class="toggle" onclick="toggleKey()" type="button">LIHAT / SEMBUNYIKAN</button>
+            </div>
+            <div class="panel-body">
+                <input type="password" id="key" spellcheck="false" autocomplete="off" placeholder="KUNCI RAHASIA">
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="act" onclick="encryptMessage()">
+                <span>ENKRIPSI</span>
+            </button>
+            <button class="act act-red" onclick="decryptMessage()">
+                <span>DEKRIPSI</span>
+            </button>
+        </div>
+
+        <section class="panel panel-out">
+            <div class="panel-head">
+                <span class="num">03</span>
+                <span>OUTPUT</span>
+                <span class="state" id="status">STANDBY</span>
+            </div>
+            <div class="panel-body">
+                <textarea id="output" readonly spellcheck="false" placeholder="HASIL AKAN MUNCUL DISINI"></textarea>
+                <div class="out-bar">
+                    <span>INTEGRITY: <span id="integrity">--</span></span>
+                    <div class="out-btns">
+                        <button onclick="copyOutput()" type="button">SALIN</button>
+                        <button onclick="downloadOutput()" type="button">DOWNLOAD</button>
+                    </div>
+                    <span>FORMAT: GRC1</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="matrix.js"></script>
+</body>
+
+</html>
