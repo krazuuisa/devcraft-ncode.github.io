@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b09">
+    <title>Email Breach Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="terminal">
+      <header class="terminal-bar">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span>email-checker.exe</span>
+        <span class="terminal-state"><i></i> see you</span>
+      </header>
+
+      <section class="terminal-body">
+        <p class="prompt-line"><span>ncode@checker:~$</span> check-email</p>
+        <h1>Email Breach Checker</h1>
+        <form id="breachForm" novalidate>
+          <label for="emails">Email <span>(pisahkan dengan koma atau baris baru)</span></label>
+          <textarea
+            id="emails"
+            name="emails"
+            rows="3"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="nama@email.com"
+            aria-describedby="input-count input-error"
+            required
+          ></textarea>
+          <div class="input-footer">
+            <label class="consent-row" for="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <span>SETUJU</span>
+            </label>
+            <span id="input-count">0 / 20</span>
+          </div>
+          <p class="input-error" id="input-error" role="alert" hidden></p>
+          <button class="submit-button" id="submitButton" type="submit">
+            <span class="button-label">[ cek email ]</span>
+          </button>
+        </form>
+
+        <section class="results-section" id="resultsSection" aria-label="Hasil pemeriksaan" hidden>
+          <div class="progress-panel" id="progressPanel" hidden>
+            <div class="progress-copy">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="progressText">Menyiapkan…</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Progres pemeriksaan"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progressTrack"
+            >
+              <span id="progressBar"></span>
+            </div>
+          </div>
+
+          <div class="summary-grid" aria-live="polite">
+            <article><span>Diperiksa</span><strong id="checkedCount">0</strong></article>
+            <article><span>Tanpa temuan</span><strong id="clearRate">—</strong></article>
+            <article><span>Terpapar</span><strong id="exposedCount">0</strong></article>
+            <article><span>Gagal</span><strong id="errorCount">0</strong></article>
+          </div>
+          <p class="score-disclaimer">Persentase bukan jaminan akun aman.</p>
+          <div class="account-results" id="accountResults" aria-live="polite"></div>
+          <button class="download-button" id="downloadButton" type="button" disabled>
+            [ unduh hasil ]
+          </button>
+        </section>
+
+        <footer>dev by <span>ncode</span></footer>
+      </section>
+    </main>
+  </body>
+</html>
